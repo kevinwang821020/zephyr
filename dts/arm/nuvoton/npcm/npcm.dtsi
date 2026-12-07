@@ -58,7 +58,7 @@
 		timer1: timer@400b0000 {
 			compatible = "nuvoton,npcm-itim32";
 			reg = <0x400b0000 0x2000>;
-			clocks = <&pcc NPCM_CLOCK_ITIM1>;
+			clocks = <&pcc NPCM_CLOCK_ITIM1_LF>;
 			interrupts = <29 1>;
 			status = "disabled";
 		};
@@ -66,7 +66,7 @@
 		timer2: timer@400b2000 {
 			compatible = "nuvoton,npcm-itim32";
 			reg = <0x400b2000 0x2000>;
-			clocks = <&pcc NPCM_CLOCK_ITIM2>;
+			clocks = <&pcc NPCM_CLOCK_ITIM2_LF>;
 			interrupts = <30 1>;
 			status = "disabled";
 		};
@@ -74,7 +74,7 @@
 		timer3: timer@400b4000 {
 			compatible = "nuvoton,npcm-itim32";
 			reg = <0x400b4000 0x2000>;
-			clocks = <&pcc NPCM_CLOCK_ITIM3>;
+			clocks = <&pcc NPCM_CLOCK_ITIM3_LF>;
 			interrupts = <31 1>;
 			status = "disabled";
 		};
@@ -82,7 +82,7 @@
 		timer4: timer@400b6000 {
 			compatible = "nuvoton,npcm-itim32";
 			reg = <0x400b6000 0x2000>;
-			clocks = <&pcc NPCM_CLOCK_ITIM4>;
+			clocks = <&pcc NPCM_CLOCK_ITIM4_LF>;
 			interrupts = <32 1>;
 			status = "disabled";
 		};
@@ -90,7 +90,7 @@
 		timer5: timer@400b8000 {
 			compatible = "nuvoton,npcm-itim32";
 			reg = <0x400b8000 0x2000>;
-			clocks = <&pcc NPCM_CLOCK_ITIM5>;
+			clocks = <&pcc NPCM_CLOCK_ITIM5_LF>;
 			interrupts = <33 1>;
 			status = "disabled";
 		};
@@ -98,7 +98,7 @@
 		timer6: timer@400ba000 {
 			compatible = "nuvoton,npcm-itim32";
 			reg = <0x400ba000 0x2000>;
-			clocks = <&pcc NPCM_CLOCK_ITIM6>;
+			clocks = <&pcc NPCM_CLOCK_ITIM6_LF>;
 			interrupts = <34 1>;
 			status = "disabled";
 		};

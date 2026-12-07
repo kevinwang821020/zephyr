@@ -54,21 +54,6 @@ struct cdcg_reg {
 	volatile uint8_t hfcbcd3;
 };
 
-/* clock bus references */
-#define NPCM_CLOCK_BUS_LFCLK     0
-#define NPCM_CLOCK_BUS_OSC       1
-#define NPCM_CLOCK_BUS_FIU       2
-#define NPCM_CLOCK_BUS_I3C       3
-#define NPCM_CLOCK_BUS_CORE      4
-#define NPCM_CLOCK_BUS_APB1      5
-#define NPCM_CLOCK_BUS_APB2      6
-#define NPCM_CLOCK_BUS_APB3      7
-#define NPCM_CLOCK_BUS_APB4      8
-#define NPCM_CLOCK_BUS_AHB6      9
-#define NPCM_CLOCK_BUS_FMCLK     10
-#define NPCM_CLOCK_BUS_USB20_CLK 11
-#define NPCM_CLOCK_BUS_SIO_CLK   12
-
 /* clock enable/disable references */
 #define NPCM_PWDWN_CTL0 0
 #define NPCM_PWDWN_CTL1 1
@@ -134,97 +119,30 @@ static const struct freq_multiplier_t freq_multiplier[] = {
 	{.ofmclk = 40000000, .hfcgn = 0x02, .hfcgmh = 0x09, .hfcgml = 0x89},
 	{.ofmclk = 33000000, .hfcgn = 0x02, .hfcgmh = 0x07, .hfcgml = 0xDE}};
 
-struct clk_cfg_t {
-	uint32_t clock_id;
-	uint16_t bus;
-};
-
-static const struct clk_cfg_t clk_cfg[] = {
-	{.clock_id = NPCM_CLOCK_PWM_I, .bus = NPCM_CLOCK_BUS_LFCLK},
-	{.clock_id = NPCM_CLOCK_PWM_J, .bus = NPCM_CLOCK_BUS_LFCLK},
-	{.clock_id = NPCM_CLOCK_I3CI, .bus = NPCM_CLOCK_BUS_APB3},
-	{.clock_id = NPCM_CLOCK_UART3, .bus = NPCM_CLOCK_BUS_APB2},
-	{.clock_id = NPCM_CLOCK_UART2, .bus = NPCM_CLOCK_BUS_APB2},
-
-	{.clock_id = NPCM_CLOCK_FIU, .bus = NPCM_CLOCK_BUS_FIU},
-	{.clock_id = NPCM_CLOCK_USB20, .bus = NPCM_CLOCK_BUS_USB20_CLK},
-	{.clock_id = NPCM_CLOCK_UART, .bus = NPCM_CLOCK_BUS_APB2},
-
-	{.clock_id = NPCM_CLOCK_PWM_A, .bus = NPCM_CLOCK_BUS_LFCLK},
-	{.clock_id = NPCM_CLOCK_PWM_B, .bus = NPCM_CLOCK_BUS_LFCLK},
-	{.clock_id = NPCM_CLOCK_PWM_C, .bus = NPCM_CLOCK_BUS_LFCLK},
-	{.clock_id = NPCM_CLOCK_PWM_D, .bus = NPCM_CLOCK_BUS_LFCLK},
-	{.clock_id = NPCM_CLOCK_PWM_E, .bus = NPCM_CLOCK_BUS_LFCLK},
-	{.clock_id = NPCM_CLOCK_PWM_F, .bus = NPCM_CLOCK_BUS_LFCLK},
-	{.clock_id = NPCM_CLOCK_PWM_G, .bus = NPCM_CLOCK_BUS_LFCLK},
-	{.clock_id = NPCM_CLOCK_PWM_H, .bus = NPCM_CLOCK_BUS_LFCLK},
-
-	{.clock_id = NPCM_CLOCK_SMB1, .bus = NPCM_CLOCK_BUS_APB3},
-	{.clock_id = NPCM_CLOCK_SMB2, .bus = NPCM_CLOCK_BUS_APB3},
-	{.clock_id = NPCM_CLOCK_SMB3, .bus = NPCM_CLOCK_BUS_APB3},
-	{.clock_id = NPCM_CLOCK_SMB4, .bus = NPCM_CLOCK_BUS_APB3},
-	{.clock_id = NPCM_CLOCK_SMB5, .bus = NPCM_CLOCK_BUS_APB3},
-	{.clock_id = NPCM_CLOCK_SMB6, .bus = NPCM_CLOCK_BUS_APB3},
-
-	{.clock_id = NPCM_CLOCK_ITIM1, .bus = NPCM_CLOCK_BUS_LFCLK},
-	{.clock_id = NPCM_CLOCK_ITIM2, .bus = NPCM_CLOCK_BUS_LFCLK},
-	{.clock_id = NPCM_CLOCK_ITIM3, .bus = NPCM_CLOCK_BUS_LFCLK},
-	{.clock_id = NPCM_CLOCK_ADC, .bus = NPCM_CLOCK_BUS_APB1},
-	{.clock_id = NPCM_CLOCK_PECI, .bus = NPCM_CLOCK_BUS_FMCLK},
-
-	{.clock_id = NPCM_CLOCK_UART4, .bus = NPCM_CLOCK_BUS_APB2},
-
-	{.clock_id = NPCM_CLOCK_ITIM4, .bus = NPCM_CLOCK_BUS_LFCLK},
-	{.clock_id = NPCM_CLOCK_ITIM5, .bus = NPCM_CLOCK_BUS_LFCLK},
-	{.clock_id = NPCM_CLOCK_ITIM6, .bus = NPCM_CLOCK_BUS_LFCLK},
-	{.clock_id = NPCM_CLOCK_ESPI, .bus = NPCM_CLOCK_BUS_APB3},
-
-	{.clock_id = NPCM_CLOCK_SMB7, .bus = NPCM_CLOCK_BUS_APB3},
-	{.clock_id = NPCM_CLOCK_SMB8, .bus = NPCM_CLOCK_BUS_APB3},
-	{.clock_id = NPCM_CLOCK_SMB9, .bus = NPCM_CLOCK_BUS_APB3},
-	{.clock_id = NPCM_CLOCK_SMB10, .bus = NPCM_CLOCK_BUS_APB3},
-	{.clock_id = NPCM_CLOCK_SMB11, .bus = NPCM_CLOCK_BUS_APB3},
-	{.clock_id = NPCM_CLOCK_SMB12, .bus = NPCM_CLOCK_BUS_APB3},
-};
-
 /* PMC multi-registers */
 #define NPCM_PWDWN_CTL_OFFSET(n)     (((n) < 7) ? (0x07 + n) : (0x15 + (n - 7)))
 #define NPCM_PWDWN_CTL(base, n)      (*(volatile uint8_t *)(base + NPCM_PWDWN_CTL_OFFSET(n)))
-#define NPCM_CLOCK_REG_OFFSET(n)     ((n) >> 3)
-#define NPCM_CLOCK_REG_BIT_OFFSET(n) ((n) & 0x7)
+#define NPCM_CLOCK_REG_OFFSET(n)                                                                   \
+	(((n) >> NPCM_CLOCK_PWDWN_GROUP_OFFSET) & NPCM_CLOCK_PWDWN_GROUP_MASK)
+#define NPCM_CLOCK_REG_BIT_OFFSET(n)                                                               \
+	(((n) >> NPCM_CLOCK_PWDWN_BIT_OFFSET) & NPCM_CLOCK_PWDWN_BIT_MASK)
 
 #define DRV_CONFIG(dev) ((const struct npcm_pcc_config *)(dev)->config)
 
 /* Clock controller local functions */
-static const struct clk_cfg_t *npcm_get_cfg(clock_control_subsys_t sub_system)
-{
-	uint32_t clk_id = (uint32_t)sub_system;
-	uint32_t i;
-
-	for (i = 0; i < ARRAY_SIZE(clk_cfg); i++) {
-		if (clk_cfg[i].clock_id == clk_id) {
-			return &clk_cfg[i];
-		}
-	}
-
-	return NULL;
-}
-
 static inline int npcm_clock_control_on(const struct device *dev, clock_control_subsys_t sub_system)
 {
 	uint32_t clk_id = (uint32_t)sub_system;
-	const struct clk_cfg_t *priv;
 	const uint32_t pmc_base = DRV_CONFIG(dev)->base_pmc;
 
-	priv = npcm_get_cfg(sub_system);
-	if (!priv) {
+	if ((clk_id & BIT(NPCM_CLOCK_PWDWN_VALID_OFFSET)) == 0U) {
 		LOG_ERR("Unsupported clock id %d", clk_id);
 		return -EINVAL;
 	}
 
 	/* Clear related PD (Power-Down) bit of module to turn on clock */
-	NPCM_PWDWN_CTL(pmc_base, NPCM_CLOCK_REG_OFFSET(priv->clock_id)) &=
-		~(BIT(NPCM_CLOCK_REG_BIT_OFFSET(priv->clock_id)));
+	NPCM_PWDWN_CTL(pmc_base, NPCM_CLOCK_REG_OFFSET(clk_id)) &=
+		~(BIT(NPCM_CLOCK_REG_BIT_OFFSET(clk_id)));
 	return 0;
 }
 
@@ -232,18 +150,16 @@ static inline int npcm_clock_control_off(const struct device *dev,
 					 clock_control_subsys_t sub_system)
 {
 	uint32_t clk_id = (uint32_t)sub_system;
-	const struct clk_cfg_t *priv;
 	const uint32_t pmc_base = DRV_CONFIG(dev)->base_pmc;
 
-	priv = npcm_get_cfg(sub_system);
-	if (!priv) {
+	if ((clk_id & BIT(NPCM_CLOCK_PWDWN_VALID_OFFSET)) == 0U) {
 		LOG_ERR("Unsupported clock id %d", clk_id);
 		return -EINVAL;
 	}
 
 	/* Set related PD (Power-Down) bit of module to turn off clock */
-	NPCM_PWDWN_CTL(pmc_base, NPCM_CLOCK_REG_OFFSET(priv->clock_id)) |=
-		(BIT(NPCM_CLOCK_REG_BIT_OFFSET(priv->clock_id)));
+	NPCM_PWDWN_CTL(pmc_base, NPCM_CLOCK_REG_OFFSET(clk_id)) |=
+		(BIT(NPCM_CLOCK_REG_BIT_OFFSET(clk_id)));
 	return 0;
 }
 
@@ -252,15 +168,9 @@ static int npcm_clock_control_get_subsys_rate(const struct device *dev,
 {
 	ARG_UNUSED(dev);
 	uint32_t clk_id = (uint32_t)sub_system;
-	const struct clk_cfg_t *priv;
+	uint8_t bus_id = ((clk_id >> NPCM_CLOCK_BUS_OFFSET) & NPCM_CLOCK_BUS_MASK);
 
-	priv = npcm_get_cfg(sub_system);
-	if (!priv) {
-		LOG_ERR("Unsupported clock id %d", clk_id);
-		return -EINVAL;
-	}
-
-	switch (priv->bus) {
+	switch (bus_id) {
 	case NPCM_CLOCK_BUS_APB1:
 		*rate = NPCM_APB_CLOCK(1);
 		break;
@@ -281,6 +191,9 @@ static int npcm_clock_control_get_subsys_rate(const struct device *dev,
 		break;
 	case NPCM_CLOCK_BUS_CORE:
 		*rate = CORE_CLK;
+		break;
+	case NPCM_CLOCK_BUS_OSC:
+		*rate = OFMCLK;
 		break;
 	case NPCM_CLOCK_BUS_LFCLK:
 		*rate = LFCLK;

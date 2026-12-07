@@ -382,6 +382,13 @@ Clock control
                       <&rcc STM32_SRC_PLL3_Q SPI23_SEL(1)>;
      };
 
+* The clock ids of the Nuvoton NPCM clock controller in
+  :zephyr_file:`include/zephyr/dt-bindings/clock/npcm_clock.h` now hold the clock bus of the
+  module. ``NPCM_CLOCK_PWM_A`` to ``NPCM_CLOCK_PWM_J`` and ``NPCM_CLOCK_ITIM1`` to
+  ``NPCM_CLOCK_ITIM6`` now report the rate of the APB2 clock instead of the 32.768 kHz LFCLK.
+  Devicetree nodes that rely on the LFCLK must use the ids with the ``_LF`` suffix, for example
+  ``NPCM_CLOCK_ITIM1_LF``.
+
 Comparator
 ==========
 
