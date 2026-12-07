@@ -219,4 +219,4 @@ properties:
       - 4
 
 clock-cells:
-  - clk_id
+  - clk_cfg

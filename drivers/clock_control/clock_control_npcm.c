@@ -132,34 +132,34 @@ static const struct freq_multiplier_t freq_multiplier[] = {
 /* Clock controller local functions */
 static inline int npcm_clock_control_on(const struct device *dev, clock_control_subsys_t sub_system)
 {
-	uint32_t clk_id = (uint32_t)sub_system;
+	uint32_t clk_cfg = (uint32_t)sub_system;
 	const uint32_t pmc_base = DRV_CONFIG(dev)->base_pmc;
 
-	if ((clk_id & BIT(NPCM_CLOCK_PWDWN_VALID_OFFSET)) == 0U) {
-		LOG_ERR("Unsupported clock id %d", clk_id);
+	if ((clk_cfg & BIT(NPCM_CLOCK_PWDWN_VALID_OFFSET)) == 0U) {
+		LOG_ERR("Unsupported clock cfg %d", clk_cfg);
 		return -EINVAL;
 	}
 
 	/* Clear related PD (Power-Down) bit of module to turn on clock */
-	NPCM_PWDWN_CTL(pmc_base, NPCM_CLOCK_REG_OFFSET(clk_id)) &=
-		~(BIT(NPCM_CLOCK_REG_BIT_OFFSET(clk_id)));
+	NPCM_PWDWN_CTL(pmc_base, NPCM_CLOCK_REG_OFFSET(clk_cfg)) &=
+		~(BIT(NPCM_CLOCK_REG_BIT_OFFSET(clk_cfg)));
 	return 0;
 }
 
 static inline int npcm_clock_control_off(const struct device *dev,
 					 clock_control_subsys_t sub_system)
 {
-	uint32_t clk_id = (uint32_t)sub_system;
+	uint32_t clk_cfg = (uint32_t)sub_system;
 	const uint32_t pmc_base = DRV_CONFIG(dev)->base_pmc;
 
-	if ((clk_id & BIT(NPCM_CLOCK_PWDWN_VALID_OFFSET)) == 0U) {
-		LOG_ERR("Unsupported clock id %d", clk_id);
+	if ((clk_cfg & BIT(NPCM_CLOCK_PWDWN_VALID_OFFSET)) == 0U) {
+		LOG_ERR("Unsupported clock cfg %d", clk_cfg);
 		return -EINVAL;
 	}
 
 	/* Set related PD (Power-Down) bit of module to turn off clock */
-	NPCM_PWDWN_CTL(pmc_base, NPCM_CLOCK_REG_OFFSET(clk_id)) |=
-		(BIT(NPCM_CLOCK_REG_BIT_OFFSET(clk_id)));
+	NPCM_PWDWN_CTL(pmc_base, NPCM_CLOCK_REG_OFFSET(clk_cfg)) |=
+		(BIT(NPCM_CLOCK_REG_BIT_OFFSET(clk_cfg)));
 	return 0;
 }
 
@@ -167,8 +167,8 @@ static int npcm_clock_control_get_subsys_rate(const struct device *dev,
 					      clock_control_subsys_t sub_system, uint32_t *rate)
 {
 	ARG_UNUSED(dev);
-	uint32_t clk_id = (uint32_t)sub_system;
-	uint8_t bus_id = ((clk_id >> NPCM_CLOCK_BUS_OFFSET) & NPCM_CLOCK_BUS_MASK);
+	uint32_t clk_cfg = (uint32_t)sub_system;
+	uint8_t bus_id = ((clk_cfg >> NPCM_CLOCK_BUS_OFFSET) & NPCM_CLOCK_BUS_MASK);
 
 	switch (bus_id) {
 	case NPCM_CLOCK_BUS_APB1:

@@ -48,7 +48,7 @@ struct counter_npcm_itim32_config {
 	struct counter_config_info info;
 	mm_reg_t base;
 	const struct device *clk_dev;
-	uint32_t clk_id;
+	uint32_t clk_cfg;
 	/* Divider of the input clock, 1 to 256 */
 	uint16_t prescaler;
 	void (*irq_config_func)(void);
@@ -247,13 +247,13 @@ static int counter_npcm_itim32_init(const struct device *dev)
 		return -ENODEV;
 	}
 
-	ret = clock_control_on(config->clk_dev, (clock_control_subsys_t)config->clk_id);
+	ret = clock_control_on(config->clk_dev, (clock_control_subsys_t)config->clk_cfg);
 	if (ret < 0) {
 		LOG_ERR("turn on ITIM32 clock failed %d", ret);
 		return ret;
 	}
 
-	ret = clock_control_get_rate(config->clk_dev, (clock_control_subsys_t)config->clk_id,
+	ret = clock_control_get_rate(config->clk_dev, (clock_control_subsys_t)config->clk_cfg,
 				     &rate);
 	if (ret < 0) {
 		LOG_ERR("get ITIM32 clock rate failed %d", ret);
@@ -308,7 +308,7 @@ static DEVICE_API(counter, counter_npcm_itim32_api) = {
 			},                                                                         \
 		.base = DT_INST_REG_ADDR(n),                                                       \
 		.clk_dev = DEVICE_DT_GET(DT_INST_CLOCKS_CTLR(n)),                                  \
-		.clk_id = DT_INST_PHA(n, clocks, clk_id),                                          \
+		.clk_cfg = DT_INST_PHA(n, clocks, clk_cfg),                                        \
 		.prescaler = DT_INST_PROP(n, prescaler),                                           \
 		.irq_config_func = counter_npcm_itim32_irq_config_##n,                             \
 	};                                                                                         \
